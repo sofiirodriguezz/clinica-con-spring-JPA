@@ -70,7 +70,26 @@ public class PatientController {
             return "No existe el paciente con id:" + id;
         }
 
+    }
 
+    // vamos a consultar paciente por apellido
+    @GetMapping("/lastname/{lastname}")
+    public Patient findByLastname(@PathVariable String lastname){
+       Optional<Patient> patient = patientService.findByLastname(lastname);
+       if(patient.isPresent()){
+        return patient.get();
+       }
+       return null;
+    }
+
+    @GetMapping("/name/{name}")
+    public Patient findByName(@PathVariable String name){
+        Optional<Patient> patient = patientService.findByName(name);
+        if(patient.isPresent()){
+            return patient.get();
+        }
+
+        return null;
 
     }
 }

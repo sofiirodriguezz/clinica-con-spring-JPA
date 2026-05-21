@@ -36,6 +36,12 @@ public class PatientService {
     public List<Patient> findAll(){
         return repository.findAll();
     }
+    public Optional<Patient> findByLastname(String lastname){
+        return repository.findByLastname(lastname);
+    }
+    public Optional<Patient> findByName(String name){
+        return repository.findByName(name);
+    }
 
 
 
